@@ -100,8 +100,7 @@ func runHealthcheck(cmd *cobra.Command, args []string) error {
 // buildTeamHealthcheck collects JIRA metrics for one team and merges with Snyk data.
 func buildTeamHealthcheck(ctx context.Context, jiraClient *jira.Client, snykData snykOpenCounts, team string, from, to time.Time) execreport.ExecHealthcheck {
 	hc := execreport.ExecHealthcheck{
-		AvgDeployFreq: "—",
-		HasDeployData: false,
+		HideDeployFreq: true,
 	}
 
 	if jiraClient != nil {
