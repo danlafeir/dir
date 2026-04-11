@@ -112,10 +112,9 @@ func buildTeamHealthcheck(ctx context.Context, jiraClient *jira.Client, snykData
 		}
 	}
 
-	hc.TotalVulnerabilities = snykData.Critical + snykData.High + snykData.Medium + snykData.Low
-	hc.ExploitableTotal = snykData.ExploitableTotal
-	hc.ExploitableCritical = snykData.ExploitableCritical
-	hc.ExploitableHigh = snykData.ExploitableHigh
+	hc.Exploitable = snykData.ExploitableTotal
+	hc.Critical = snykData.Critical
+	hc.High = snykData.High
 	hc.HasSnykData = snykData.HasData
 
 	return hc
@@ -175,14 +174,10 @@ func fillJIRAFields(ctx context.Context, client *jira.Client, team, jql string, 
 
 // snykOpenCounts holds a snapshot of Snyk open vulnerability counts.
 type snykOpenCounts struct {
-	Critical        int
-	High            int
-	Medium          int
-	Low             int
-	ExploitableTotal    int
-	ExploitableCritical int
-	ExploitableHigh     int
-	HasData         bool
+	Critical      int
+	High          int
+	ExploitableTotal int
+	HasData       bool
 }
 
 // fetchSnykOpenCounts fetches the current open issue counts from Snyk.
@@ -193,13 +188,9 @@ func fetchSnykOpenCounts(ctx context.Context, client *snyk.Client) snykOpenCount
 		return snykOpenCounts{}
 	}
 	return snykOpenCounts{
-		Critical:            counts.Critical,
-		High:                counts.High,
-		Medium:              counts.Medium,
-		Low:                 counts.Low,
-		ExploitableTotal:    counts.ExploitableCritical + counts.ExploitableHigh + counts.ExploitableMedium + counts.ExploitableLow,
-		ExploitableCritical: counts.ExploitableCritical,
-		ExploitableHigh:     counts.ExploitableHigh,
+		Critical:         counts.Critical,
+		High:             counts.High,
+		ExploitableTotal: counts.ExploitableCritical + counts.ExploitableHigh + counts.ExploitableMedium + counts.ExploitableLow,
 		HasData:             true,
 	}
 }
